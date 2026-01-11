@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Animated Checkmark</title>
+
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #0f172a;
+  }
+
+  .checkmark {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 6px solid #22c55e;
+    position: relative;
+    animation: pop 0.4s ease-out forwards;
+  }
+
+  .checkmark::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 60px;
+    border-right: 6px solid #22c55e;
+    border-bottom: 6px solid #22c55e;
+    transform: rotate(45deg);
+    top: 22px;
+    left: 42px;
+    animation: draw 0.5s ease forwards;
+  }
+
+  @keyframes draw {
+    from {
+      width: 0;
+      height: 0;
+      opacity: 0;
+    }
+    to {
+      width: 30px;
+      height: 60px;
+      opacity: 1;
+    }
+  }
+
+  @keyframes pop {
+    from {
+      transform: scale(0);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+</style>
+</head>
+
+<body>
+  <div class="checkmark"></div>
+</body>
+</html>
